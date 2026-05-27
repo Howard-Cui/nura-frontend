@@ -4,7 +4,7 @@ import { useEffect } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { useUserState } from '@/state/useUserState'
 import { useHandleError } from '@/hooks/useHandleError'
-import { getMe } from '@/services/auth'
+import { getMe } from '@/services/user'
 
 const PUBLIC_PATHS = ['/auth']
 

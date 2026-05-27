@@ -1,5 +1,5 @@
-import { getAuthHeader, getDefaultHeaders, handleResponse } from './base'
-import type { AuthCredentials, AuthResponse, User } from '@/models/auth'
+import { getDefaultHeaders, handleResponse } from './base'
+import type { AuthCredentials, AuthResponse } from '@/models/auth'
 
 const BASE = `${process.env.NEXT_PUBLIC_API_URL}/users`
 
@@ -32,21 +32,4 @@ export const login = async (
   const data = await handleResponse<AuthResponse>(response)
   storeTokens(data.accessToken, data.refreshToken)
   return data
-}
-
-export const getMe = async (): Promise<User> => {
-  const request = () => fetch(`${BASE}/me`, { headers: getAuthHeader() })
-  return handleResponse<User>(await request(), request)
-}
-
-export const updateTargetCity = async (
-  targetCity: string
-): Promise<User> => {
-  const request = () =>
-    fetch(`${BASE}/me/target-city`, {
-      method: 'PATCH',
-      headers: getAuthHeader(),
-      body: JSON.stringify({ targetCity }),
-    })
-  return handleResponse<User>(await request(), request)
 }

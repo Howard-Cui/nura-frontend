@@ -1,9 +1,6 @@
-export type User = {
-  id: string
-  username: string
-  createdAt: string
-  targetCity?: string
-}
+import type { User } from '@/models/user'
+
+export type { User }
 
 export type AuthResponse = {
   accessToken: string

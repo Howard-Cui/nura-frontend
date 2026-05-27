@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import type { User } from '@/models/auth'
+import type { User } from '@/models/user'
 
 type UserState = {
   user: User | null
