@@ -5,6 +5,7 @@ import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { routing } from '@/utils/i18n/routing'
 import { Toaster } from '@/components/shadcn/sonner'
+import { AuthGuard } from '@/components/auth/auth-guard'
 import '../globals.css'
 
 const geistSans = Geist({
@@ -54,7 +55,7 @@ export default async function RootLayout({
     >
       <body className="flex min-h-full flex-col">
         <NextIntlClientProvider messages={messages}>
-          {children}
+          <AuthGuard>{children}</AuthGuard>
           <Toaster />
         </NextIntlClientProvider>
       </body>

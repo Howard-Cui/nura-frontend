@@ -4,17 +4,27 @@ import type { User } from '@/models/auth'
 
 type UserState = {
   user: User | null
+  hydrated: boolean
   setUser: (user: User) => void
   clearUser: () => void
+  setHydrated: (value: boolean) => void
 }
 
 export const useUserState = create<UserState>()(
   persist(
     (set) => ({
       user: null,
+      hydrated: false,
       setUser: (user) => set({ user }),
       clearUser: () => set({ user: null }),
+      setHydrated: (value) => set({ hydrated: value }),
     }),
-    { name: 'user' }
+    {
+      name: 'user',
+      partialize: (state) => ({ user: state.user }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHydrated(true)
+      },
+    }
   )
 )

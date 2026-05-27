@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
+import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { login, signUp } from '@/services/auth'
 import { useHandleError } from '@/hooks/useHandleError'
@@ -33,8 +34,9 @@ const FieldError = ({ message }: { message?: string }) =>
 
 export function AuthForm() {
   const t = useTranslations('AuthPage')
+  const router = useRouter()
   const handleError = useHandleError()
-  const setUser = useUserState((s) => s.setUser)
+  const setUser = useUserState((state) => state.setUser)
   const [mode, setMode] = useState<Mode>('login')
 
   const isLogin = useMemo(() => mode === 'login', [mode])
@@ -80,12 +82,12 @@ export function AuthForm() {
           password: data.password,
         })
         setUser(result.user)
-        // TODO: redirect after successful auth
+        router.push('/')
       } catch (err) {
         handleError(err)
       }
     },
-    [isLogin, handleError, setUser]
+    [isLogin, handleError, setUser, router]
   )
 
   return (
