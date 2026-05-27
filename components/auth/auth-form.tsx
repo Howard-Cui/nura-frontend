@@ -2,6 +2,8 @@
 
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
+import { login, signUp } from '@/services/auth'
+import { useHandleError } from '@/hooks/useHandleError'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -30,6 +32,7 @@ const FieldError = ({ message }: { message?: string }) =>
 
 export function AuthForm() {
   const t = useTranslations('AuthPage')
+  const handleError = useHandleError()
   const [mode, setMode] = useState<Mode>('login')
 
   const isLogin = useMemo(() => mode === 'login', [mode])
@@ -67,11 +70,16 @@ export function AuthForm() {
   }, [isLogin, reset])
 
   const onSubmit = useCallback(
-    (data: FormValues) => {
-      // TODO: wire up to auth API
-      console.log(isLogin ? 'Logging in' : 'Signing up', data)
+    async (data: FormValues) => {
+      try {
+        const callback = isLogin ? login : signUp
+        await callback({ username: data.username, password: data.password })
+        // TODO: redirect after successful auth
+      } catch (err) {
+        handleError(err)
+      }
     },
-    [isLogin]
+    [isLogin, handleError]
   )
 
   return (
