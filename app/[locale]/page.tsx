@@ -4,14 +4,17 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { CitySelect, DEFAULT_CITY } from '@/components/city-select'
 import { WeatherCard } from '@/components/weather-card'
+import { updateTargetCity } from '@/services/auth'
 import { getWeather } from '@/services/weather'
 import { useHandleError } from '@/hooks/useHandleError'
+import { useUserState } from '@/state/useUserState'
 import type { WeatherResponse } from '@/models/weather'
 
 export default function Home() {
   const t = useTranslations('HomePage')
   const tw = useTranslations('Weather')
   const handleError = useHandleError()
+  const setUser = useUserState((state) => state.setUser)
   const [city, setCity] = useState(DEFAULT_CITY)
   const [weather, setWeather] = useState<WeatherResponse | null>(null)
   const [loading, setLoading] = useState(false)
@@ -21,8 +24,12 @@ export default function Home() {
       setLoading(true)
       setWeather(null)
       try {
-        const data = await getWeather(city)
-        setWeather(data)
+        const [weatherData, updatedUser] = await Promise.all([
+          getWeather(city),
+          updateTargetCity(city),
+        ])
+        setWeather(weatherData)
+        setUser(updatedUser)
       } catch (err) {
         handleError(err)
       } finally {
@@ -30,7 +37,7 @@ export default function Home() {
       }
     }
     void load()
-  }, [city, handleError])
+  }, [city, handleError, setUser])
 
   return (
     <div className={outerClass}>
