@@ -14,8 +14,9 @@ export default function Home() {
   const t = useTranslations('HomePage')
   const tw = useTranslations('Weather')
   const handleError = useHandleError()
+  const user = useUserState((state) => state.user)
   const setUser = useUserState((state) => state.setUser)
-  const [city, setCity] = useState(DEFAULT_CITY)
+  const [city, setCity] = useState(user?.targetCity ?? DEFAULT_CITY)
   const [weather, setWeather] = useState<WeatherResponse | null>(null)
   const [loading, setLoading] = useState(false)
 
