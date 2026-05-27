@@ -3,6 +3,41 @@
     "generic": "Something went wrong. Please try again.",
     "sessionExpired": "Session expired, please sign in again."
   },
+  "Weather": {
+    "feelsLike": "Feels like",
+    "wind": "Wind",
+    "precipitation": "Precipitation",
+    "loading": "Loading weather data...",
+    "units": {
+      "temperature": "°C",
+      "windSpeed": "km/h",
+      "precipitation": "mm"
+    },
+    "codes": {
+      "clearSky": "Clear sky",
+      "mainlyClear": "Mainly clear",
+      "partlyCloudy": "Partly cloudy",
+      "overcast": "Overcast",
+      "fog": "Fog",
+      "icyFog": "Icy fog",
+      "lightDrizzle": "Light drizzle",
+      "moderateDrizzle": "Moderate drizzle",
+      "denseDrizzle": "Dense drizzle",
+      "slightRain": "Slight rain",
+      "moderateRain": "Moderate rain",
+      "heavyRain": "Heavy rain",
+      "slightSnow": "Slight snow",
+      "moderateSnow": "Moderate snow",
+      "heavySnow": "Heavy snow",
+      "slightShowers": "Slight showers",
+      "moderateShowers": "Moderate showers",
+      "violentShowers": "Violent showers",
+      "thunderstorm": "Thunderstorm",
+      "thunderstormWithHail": "Thunderstorm with hail",
+      "thunderstormWithHeavyHail": "Thunderstorm with heavy hail",
+      "unknown": "Unknown"
+    }
+  },
   "CitySelect": {
     "placeholder": "Search city...",
     "noResults": "No city found."
