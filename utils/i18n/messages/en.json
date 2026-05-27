@@ -1,6 +1,7 @@
 {
   "Errors": {
-    "generic": "Something went wrong. Please try again."
+    "generic": "Something went wrong. Please try again.",
+    "sessionExpired": "Session expired, please sign in again."
   },
   "HomePage": {
     "title": "To get started, edit the page.tsx file.",

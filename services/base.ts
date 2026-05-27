@@ -3,14 +3,23 @@ import { notFound } from 'next/navigation'
 export class AppError extends Error {
   readonly status: number
   readonly display: boolean
+  readonly needLogout: boolean
 
-  constructor(message: string, status: number, display = false) {
+  constructor(
+    message: string,
+    status: number,
+    display = false,
+    needLogout = false
+  ) {
     super(message)
     this.name = 'AppError'
     this.status = status
     this.display = display
+    this.needLogout = needLogout
   }
 }
+
+const SESSION_EXPIRED_ERROR = new AppError('session_expired', 401, false, true)
 
 const baseHeaders: HeadersInit = {
   Accept: 'application/json',
@@ -31,29 +40,24 @@ export const getAuthHeader = (): HeadersInit => {
   }
 }
 
-const refreshAccessToken = async (): Promise<boolean> => {
+const refreshAccessToken = async (): Promise<void> => {
   const refreshToken = localStorage.getItem('refreshToken')
-  if (!refreshToken) return false
+  if (!refreshToken) throw SESSION_EXPIRED_ERROR
 
-  try {
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/users/me/refresh-token`,
-      {
-        method: 'POST',
-        headers: getAuthHeader(),
-        body: JSON.stringify({ refreshToken }),
-      }
-    )
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/users/me/refresh-token`,
+    {
+      method: 'POST',
+      headers: getAuthHeader(),
+      body: JSON.stringify({ refreshToken }),
+    }
+  )
 
-    if (!response.ok) return false
+  if (!response.ok) throw SESSION_EXPIRED_ERROR
 
-    const data = await response.json()
-    localStorage.setItem('accessToken', data.accessToken)
-    localStorage.setItem('refreshToken', data.refreshToken)
-    return true
-  } catch {
-    return false
-  }
+  const data = await response.json()
+  localStorage.setItem('accessToken', data.accessToken)
+  localStorage.setItem('refreshToken', data.refreshToken)
 }
 
 export const handleResponse = async <T>(
@@ -65,10 +69,8 @@ export const handleResponse = async <T>(
 
   if (!response.ok) {
     if (response.status === 401 && retry) {
-      const refreshed = await refreshAccessToken()
-      if (refreshed) {
-        return handleResponse<T>(await retry())
-      }
+      await refreshAccessToken()
+      return handleResponse<T>(await retry())
     }
 
     if (response.status === 404 && typeof window === 'undefined') {

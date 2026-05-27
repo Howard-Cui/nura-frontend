@@ -14,7 +14,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
   const user = useUserState((state) => state.user)
   const hydrated = useUserState((state) => state.hydrated)
   const setUser = useUserState((state) => state.setUser)
-  const clearUser = useUserState((state) => state.clearUser)
   const handleError = useHandleError()
 
   const isPublic = PUBLIC_PATHS.includes(pathname)
@@ -35,7 +34,6 @@ export function AuthGuard({ children }: { children: React.ReactNode }) {
         setUser(freshUser)
       } catch (err) {
         handleError(err)
-        clearUser()
         router.replace('/auth')
       }
     }
