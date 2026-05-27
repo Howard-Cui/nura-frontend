@@ -4,3 +4,5 @@ import { twMerge } from 'tailwind-merge'
 export function mergeTailwind(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
+
+export const cn = mergeTailwind

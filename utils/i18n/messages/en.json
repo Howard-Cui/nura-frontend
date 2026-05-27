@@ -3,9 +3,13 @@
     "generic": "Something went wrong. Please try again.",
     "sessionExpired": "Session expired, please sign in again."
   },
+  "CitySelect": {
+    "placeholder": "Search city...",
+    "noResults": "No city found."
+  },
   "HomePage": {
-    "title": "To get started, edit the page.tsx file.",
-    "description": "Looking for a starting point or more instructions?"
+    "title": "What's the weather like?",
+    "description": "Select a city to see the current weather conditions."
   },
   "AuthPage": {
     "login": {
