@@ -2,5 +2,33 @@
   "HomePage": {
     "title": "To get started, edit the page.tsx file.",
     "description": "Looking for a starting point or more instructions?"
+  },
+  "AuthPage": {
+    "login": {
+      "title": "Welcome back",
+      "description": "Enter your credentials to sign in",
+      "submitButton": "Sign in",
+      "switchPrompt": "Don't have an account?",
+      "switchLink": "Sign up"
+    },
+    "signup": {
+      "title": "Create an account",
+      "description": "Fill in the details below to get started",
+      "submitButton": "Create account",
+      "switchPrompt": "Already have an account?",
+      "switchLink": "Sign in"
+    },
+    "fields": {
+      "username": "Username",
+      "usernamePlaceholder": "Your username",
+      "password": "Password",
+      "confirmPassword": "Confirm Password"
+    },
+    "errors": {
+      "usernameRequired": "Username is required",
+      "passwordRequired": "Password is required",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordMismatch": "Passwords do not match"
+    }
   }
 }
