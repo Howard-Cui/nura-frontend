@@ -8,7 +8,7 @@ import { updateTargetCity } from '@/services/user'
 import { getWeather } from '@/services/weather'
 import { useHandleError } from '@/hooks/useHandleError'
 import { useUserState } from '@/state/useUserState'
-import type { WeatherResponse } from '@/models/weather'
+import { useWeatherState } from '@/state/useWeatherState'
 
 export default function Home() {
   const t = useTranslations('HomePage')
@@ -16,14 +16,16 @@ export default function Home() {
   const handleError = useHandleError()
   const user = useUserState((state) => state.user)
   const setUser = useUserState((state) => state.setUser)
+  const weather = useWeatherState((state) => state.weather)
+  const setWeather = useWeatherState((state) => state.setWeather)
+  const clearWeather = useWeatherState((state) => state.clearWeather)
   const [city, setCity] = useState(user?.targetCity ?? DEFAULT_CITY)
-  const [weather, setWeather] = useState<WeatherResponse | null>(null)
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
     const load = async () => {
       setLoading(true)
-      setWeather(null)
+      clearWeather()
       try {
         const [weatherData, updatedUser] = await Promise.all([
           getWeather(city),
@@ -38,7 +40,7 @@ export default function Home() {
       }
     }
     void load()
-  }, [city, handleError, setUser])
+  }, [city, handleError, setUser, setWeather, clearWeather])
 
   return (
     <div className={outerClass}>

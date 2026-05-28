@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 import { useUserState } from '@/state/useUserState'
+import { useWeatherState } from '@/state/useWeatherState'
 import { createSocketConnection } from '@/services/socket'
 import { SocketEvent } from '@/models/socket'
+import type { SocketMessage } from '@/models/socket'
 
 const HEARTBEAT_INTERVAL_MS = 4 * 60 * 1000
 const NORMAL_CLOSURE_CODE = 1000
@@ -12,6 +14,7 @@ const RECONNECT_MAX_MS = 30000
 
 export const SocketProvider = () => {
   const user = useUserState((state) => state.user)
+  const setWeather = useWeatherState((state) => state.setWeather)
   const socketRef = useRef<WebSocket | null>(null)
   const heartbeatRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const reconnectTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -52,6 +55,13 @@ export const SocketProvider = () => {
 
         socketRef.current = socket
         reconnectDelayRef.current = RECONNECT_BASE_MS
+
+        socket.onmessage = (e) => {
+          const msg = JSON.parse(e.data) as SocketMessage
+          if (msg.event === SocketEvent.WeatherUpdate) {
+            setWeather(msg.data)
+          }
+        }
 
         heartbeatRef.current = setInterval(() => {
           if (socket.readyState === WebSocket.OPEN) {
