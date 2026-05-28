@@ -304,6 +304,24 @@ When live weather changes, the backend should push:
 The frontend receives this message in `components/providers/socket-provider.tsx`
 and writes `data` into `useWeatherState`, which updates the weather card.
 
+### Push message
+
+Internal users can create a push message from the backend. Matching connected
+users receive:
+
+```json
+{
+  "event": "pushMessage",
+  "data": {
+    "city": "Melbourne",
+    "message": "Heavy rain is expected this afternoon."
+  }
+}
+```
+
+The frontend receives this message in `components/providers/socket-provider.tsx`
+and displays it as a toast popup.
+
 ### Reconnect behavior
 
 If the socket closes unexpectedly, the frontend reconnects with exponential

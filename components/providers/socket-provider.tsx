@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef } from 'react'
+import { toast } from 'sonner'
 import { useUserState } from '@/state/useUserState'
 import { useWeatherState } from '@/state/useWeatherState'
 import { createSocketConnection } from '@/services/socket'
@@ -58,8 +59,19 @@ export const SocketProvider = () => {
 
         socket.onmessage = (e) => {
           const msg = JSON.parse(e.data) as SocketMessage
-          if (msg.event === SocketEvent.WeatherUpdate) {
-            setWeather(msg.data)
+          switch (msg.event) {
+            case SocketEvent.WeatherUpdate:
+              setWeather(msg.data)
+              break
+            case SocketEvent.PushMessage:
+              toast(msg.data.city, {
+                description: msg.data.message,
+                classNames: {
+                  description:
+                    '!text-zinc-600 dark:!text-zinc-400 !font-medium',
+                },
+              })
+              break
           }
         }
 

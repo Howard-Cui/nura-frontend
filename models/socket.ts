@@ -3,6 +3,7 @@ import type { WeatherResponse } from '@/models/weather'
 export enum SocketEvent {
   Connected = 'connected',
   Heartbeat = 'heartbeat',
+  PushMessage = 'pushMessage',
   WeatherUpdate = 'weatherUpdate',
 }
 
@@ -22,7 +23,16 @@ export type WeatherUpdateMessage = {
   data: WeatherResponse
 }
 
+export type PushMessageMessage = {
+  event: SocketEvent.PushMessage
+  data: {
+    city: string
+    message: string
+  }
+}
+
 export type SocketMessage =
   | ConnectedMessage
   | HeartbeatMessage
+  | PushMessageMessage
   | WeatherUpdateMessage
